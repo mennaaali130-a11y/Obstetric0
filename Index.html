@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌸 LUMINARA - مادة النسا والتوليد نظري 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;height:100%}
+body{font-family:'Tajawal','Amiri',serif;background:linear-gradient(135deg,#FAF0E6 0%,#F5E6D3 50%,#E8D5B7 100%);min-height:100vh;color:#3a2418;position:relative}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(circle at 20% 30%,rgba(212,175,55,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(114,47,55,0.06) 0%,transparent 50%);pointer-events:none;z-index:0}
+
+.gold-particles{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden}
+.gold-particle{position:absolute;width:4px;height:4px;background:radial-gradient(circle,#FFD700,#D4AF37);border-radius:50%;animation:floatUp 8s infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(0);opacity:0}20%{opacity:1}80%{opacity:0.8}100%{transform:translateY(-100px) scale(1);opacity:0}}
+
+.page{display:none;min-height:100vh;position:relative;z-index:1;padding-bottom:80px}
+.page.active{display:block;animation:pageIn .6s cubic-bezier(.4,0,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* شاشة الترحيب والمنارة */
+#welcomePage{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;background:radial-gradient(ellipse at center bottom,#2d1810 0%,#1a0f0a 70%,#0a0604 100%);position:relative;overflow:hidden}
+#welcomePage.active{display:flex !important}
+.stars-bg{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.minaret-container{position:relative;width:120px;height:220px;margin-bottom:10px;perspective:1000px}
+.minaret{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:50px;height:180px;background:linear-gradient(90deg,#8B6F47 0%,#C9A961 30%,#E8D5A8 50%,#C9A961 70%,#8B6F47 100%);clip-path:polygon(30% 0%,70% 0%,85% 100%,15% 100%);box-shadow:inset -10px 0 20px rgba(0,0,0,.3),0 0 30px rgba(212,175,55,0.2);transform-style:preserve-3d}
+.minaret::before{content:'';position:absolute;top:-25px;left:50%;transform:translateX(-50%);width:30px;height:25px;background:linear-gradient(90deg,#8B6F47,#C9A961,#8B6F47);border-radius:50% 50% 20% 20%;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+.minaret::after{content:'';position:absolute;top:-35px;left:50%;transform:translateX(-50%);width:6px;height:15px;background:#C9A961}
+.minaret-top{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:10px;height:10px;background:radial-gradient(circle,#FFD700,#D4AF37);border-radius:50%;box-shadow:0 0 20px #D4AF37,0 0 40px #D4AF37,0 0 60px #FFA500;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 20px #D4AF37,0 0 40px #D4AF37;transform:translateX(-50%) scale(1)}50%{box-shadow:0 0 30px #FFD700,0 0 60px #FFD700,0 0 80px #FFA500;transform:translateX(-50%) scale(1.3)}}
+.light-beam{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(255,215,0,0.5) 0%,rgba(255,215,0,0.15) 30%,transparent 70%);border-radius:50%;animation:pulse 3s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.7;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.4)}}
+.light-rays{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:250px;height:250px;pointer-events:none}
+.ray{position:absolute;top:50%;left:50%;width:2px;height:100px;background:linear-gradient(to top,rgba(255,215,0,0.7),transparent);transform-origin:bottom center;animation:rayRotate 10s linear infinite}
+@keyframes rayRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.welcome-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#D4AF37;text-shadow:0 0 20px rgba(212,175,55,0.5),2px 2px 4px rgba(0,0,0,0.5);margin-bottom:5px;letter-spacing:4px}
+.welcome-desc{color:#C9A961;font-size:16px;margin-bottom:25px;max-width:300px;line-height:1.6}
+.start-btn{background:linear-gradient(135deg,#722F37 0%,#8B3A42 100%);color:#FFF;border:2px solid #D4AF37;padding:15px 40px;font-size:20px;font-weight:700;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;box-shadow:0 10px 30px rgba(212,175,55,0.4);transition:all .3s;animation:startBtnPulse 2s infinite alternate}
+@keyframes startBtnPulse{0%{transform:scale(1)}100%{transform:scale(1.05)}}
+
+.page-header{text-align:center;padding:25px 15px 20px;border-bottom:2px solid rgba(212,175,55,0.3);margin-bottom:20px;background:linear-gradient(180deg,rgba(250,240,230,0.8),transparent)}
+.page-header h1{font-family:'Playfair Display',serif;color:#722F37;font-size:26px;margin-bottom:8px}
+.page-header .ornament{color:#D4AF37;font-size:18px;letter-spacing:10px}
+
+.category-card{background:linear-gradient(135deg,#FFFFFF 0%,#FAF0E6 100%);border:2px solid #D4AF37;border-radius:15px;padding:22px 18px;margin:12px 15px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 5px 15px rgba(114,47,55,0.12);transition:all .3s}
+.category-card::before{content:'';position:absolute;top:0;right:0;width:5px;height:100%;background:linear-gradient(180deg,#D4AF37,#722F37)}
+.category-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(114,47,55,0.22);border-color:#722F37}
+.category-icon{display:inline-block;font-size:28px;margin-left:12px;vertical-align:middle}
+.category-name{display:inline-block;vertical-align:middle;font-size:17px;font-weight:700;color:#3a2418;font-family:'Amiri',serif}
+.category-desc{display:block;font-size:13px;color:#8B6F47;margin-top:8px;line-height:1.4}
+
+.back-btn{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37;border:2px solid #D4AF37;width:55px;height:55px;border-radius:50%;font-size:24px;cursor:pointer;z-index:200;box-shadow:0 5px 15px rgba(0,0,0,0.3);transition:all .3s;display:flex;align-items:center;justify-content:center}
+.back-btn:hover{transform:scale(1.1)}
+.signature{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37;text-align:center;padding:12px;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;border-top:2px solid #D4AF37;z-index:150;letter-spacing:1px}
+
+/* Progress & Stats */
+.progress-container{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#722F37 0%,#8B3A42 100%);padding:10px 15px;box-shadow:0 3px 10px rgba(0,0,0,0.2);border-bottom:2px solid #D4AF37}
+.progress-bar-bg{background:rgba(0,0,0,0.3);border-radius:10px;height:8px;overflow:hidden;margin-top:8px}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#D4AF37,#FFD700);border-radius:10px;transition:width .5s ease;width:0%}
+.progress-text{color:#D4AF37;font-size:13px;text-align:center;font-weight:700}
+.stats-bar{display:flex;justify-content:space-around;background:rgba(0,0,0,0.2);border-radius:10px;padding:8px 5px;font-size:13px;margin-top:8px}
+.stat{text-align:center;flex:1}
+.stat-value{font-size:16px;font-weight:700;color:#D4AF37;display:block;margin-top:2px}
+
+/* MCQ Cards */
+.question-card{background:#FFFFFF;border-right:5px solid #D4AF37;border-radius:12px;padding:18px 15px;margin:15px;box-shadow:0 3px 10px rgba(114,47,55,0.1);transition:all .3s}
+.q-number{display:inline-block;background:linear-gradient(135deg,#D4AF37,#B8941F);color:#3a2418;width:30px;height:30px;border-radius:50%;text-align:center;line-height:30px;font-weight:700;margin-left:10px;flex-shrink:0}
+.q-text{font-size:15px;font-weight:700;color:#3a2418;line-height:1.7}
+.options-list{list-style:none;margin-top:12px}
+.option{background:#FAF0E6;border:2px solid #E8D5B7;border-radius:10px;padding:12px 15px;margin-bottom:8px;cursor:pointer;font-size:14px;color:#3a2418;transition:all .2s}
+.option:hover{background:#F5E6D3;border-color:#D4AF37}
+.option.correct{background:linear-gradient(135deg,#C8E6C9,#A5D6A7);border-color:#2E7D32;color:#1B5E20;font-weight:700}
+.option.wrong{background:linear-gradient(135deg,#FFCDD2,#EF9A9A);border-color:#C62828;color:#B71C1C}
+.option.disabled{pointer-events:none;opacity:.85}
+
+/* اهتزاز عند الإجابة الخاطئة */
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  10%,30%,50%,70%,90%{transform:translateX(-10px)}
+  20%,40%,60%,80%{transform:translateX(10px)}
+}
+.shake{animation:shake 0.5s}
+
+/* تأثيرات الورد والفراشات 3D */
+.celebration-3d{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:9999;overflow:hidden;perspective:1000px}
+.celeb-item{position:absolute;font-size:40px;opacity:0;transform-style:preserve-3d;will-change:transform,opacity}
+
+@keyframes bloomUp{
+  0%{
+    transform:translateY(100vh) translateZ(-200px) rotate(0deg) scale(0.3);
+    opacity:0;
+  }
+  15%{
+    opacity:1;
+    transform:translateY(80vh) translateZ(-100px) rotate(90deg) scale(0.8);
+  }
+  50%{
+    opacity:1;
+    transform:translateY(50vh) translateZ(0) rotate(180deg) scale(1.2);
+  }
+  85%{
+    opacity:0.8;
+    transform:translateY(20vh) translateZ(100px) rotate(270deg) scale(1);
+  }
+  100%{
+    transform:translateY(-150px) translateZ(200px) rotate(360deg) scale(0.5);
+    opacity:0;
+  }
+}
+
+@keyframes butterflyFloat{
+  0%{
+    transform:translateY(100vh) translateX(0) translateZ(-150px) rotateY(0deg) scale(0.4);
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+    transform:translateY(70vh) translateX(30px) translateZ(-50px) rotateY(90deg) scale(0.9);
+  }
+  40%{
+    transform:translateY(50vh) translateX(-20px) translateZ(50px) rotateY(180deg) scale(1.1);
+  }
+  60%{
+    opacity:1;
+    transform:translateY(30vh) translateX(40px) translateZ(100px) rotateY(270deg) scale(1);
+  }
+  80%{
+    opacity:0.7;
+    transform:translateY(10vh) translateX(-30px) translateZ(150px) rotateY(360deg) scale(0.9);
+  }
+  100%{
+    transform:translateY(-100px) translateX(20px) translateZ(200px) rotateY(450deg) scale(0.5);
+    opacity:0;
+  }
+}
+
+/* Essay Cards */
+.essay-card{background:#FFFFFF;border:2px solid #D4AF37;border-radius:15px;padding:20px;margin:15px;box-shadow:0 5px 15px rgba(114,47,55,0.1)}
+.essay-q-text{font-size:16px;font-weight:700;color:#722F37;line-height:1.8;margin-bottom:15px;padding-bottom:15px;border-bottom:1px dashed #E8D5B7}
+.essay-textarea{width:100%;min-height:100px;border:2px solid #E8D5B7;border-radius:10px;padding:15px;font-family:'Tajawal',sans-serif;font-size:15px;color:#3a2418;background:#FAF0E6;resize:vertical;transition:all .3s}
+.essay-textarea:focus{outline:none;border-color:#D4AF37;background:#FFF}
+.essay-textarea:disabled{background:#F0F0F0;color:#666;cursor:not-allowed}
+.btn-reveal{background:linear-gradient(135deg,#722F37,#8B3A42);color:#FFF;border:none;padding:12px 25px;border-radius:25px;font-size:15px;font-weight:700;cursor:pointer;margin-top:15px;width:100%;transition:all .3s;font-family:'Tajawal',sans-serif}
+.btn-reveal:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(114,47,55,0.3)}
+.btn-reveal:disabled{background:#ccc;cursor:not-allowed;transform:none}
+.model-answer-box{display:none;margin-top:20px;background:linear-gradient(135deg,#F1F8E9,#E8F5E9);border:2px solid #2E7D32;border-radius:12px;padding:20px;animation:pageIn .4s ease}
+.model-answer-title{color:#2E7D32;font-weight:900;font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.key-points-list{list-style:none;padding:0}
+.key-points-list li{position:relative;padding-right:25px;margin-bottom:8px;font-size:14px;line-height:1.6;color:#1B5E20}
+.key-points-list li::before{content:'✦';position:absolute;right:0;color:#2E7D32;font-weight:bold}
+.self-assessment-box{margin-top:15px;border-top:1px dashed #2E7D32;padding-top:15px;text-align:center}
+.assessment-title{font-size:14px;font-weight:700;color:#3a2418;margin-bottom:10px}
+.assessment-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.assess-btn{flex:1;min-width:140px;padding:10px 8px;border-radius:10px;border:2px solid #E8D5B7;background:#FFF;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.assess-btn:hover{transform:translateY(-2px)}
+.assess-btn.good{border-color:#2E7D32;color:#2E7D32}
+.assess-btn.good:hover, .assess-btn.good.active{background:#2E7D32;color:#FFF}
+.assess-btn.review{border-color:#C62828;color:#C62828}
+.assess-btn.review:hover, .assess-btn.review.active{background:#C62828;color:#FFF}
+
+.finish-btn{display:block;margin:30px auto;background:linear-gradient(135deg,#D4AF37,#B8941F);color:#3a2418;border:none;padding:15px 40px;font-size:18px;font-weight:700;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;box-shadow:0 5px 20px rgba(212,175,55,0.4);transition:all .3s}
+.finish-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(212,175,55,0.6)}
+
+/* Review Page */
+.review-item{background:#FFEBEE;border-right:4px solid #C62828;border-radius:10px;padding:15px;margin:10px 15px}
+.review-item h4{color:#C62828;font-size:15px;margin-bottom:8px}
+.review-item p{font-size:13px;color:#3a2418;line-height:1.5}
+.empty-review{text-align:center;padding:40px;color:#8B6F47;font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="gold-particles" id="goldParticles"></div>
+<div class="celebration-3d" id="celebration3d"></div>
+
+<!-- صفحة الترحيب -->
+<div id="welcomePage" class="page active">
+    <div class="stars-bg" id="starsBg"></div>
+    <div class="minaret-container">
+        <div class="light-rays" id="lightRays"></div>
+        <div class="light-beam"></div>
+        <div class="minaret"><div class="minaret-top"></div></div>
+    </div>
+    <div class="welcome-title">LUMINARA</div>
+    <div style="color:#E8D5A8;font-family:'Amiri';font-size:18px;margin-bottom:10px">✦ تمريض النسا والتوليد  ✦</div>
+    <div class="welcome-desc"></div>
+    <button class="start-btn" onclick="showPage('mainMenuPage')">✦ ابدأ المراجعة ✦</button>
+    <div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<!-- القائمة الرئيسية -->
+<div id="mainMenuPage" class="page">
+    <div class="page-header"><h1>📚 اختر قسم المراجعة</h1><div class="ornament">✦ ❖ ✦</div></div>
+    
+    <div class="category-card" onclick="loadMCQCategory('all_mcq')">
+        <span class="category-icon">👨‍⚕️</span>
+        <span class="category-name">بنك أسئلة 2026 الشامل (MCQ)</span>
+        <span class="category-desc"></span>
+    </div>
+
+    <div class="category-card" onclick="loadEssayCategory('top30')">
+        <span class="category-icon">📝</span>
+        <span class="category-name">أهم 30 سؤال مقالي</span>
+        <span class="category-desc"> </span>
+    </div>
+
+    <div class="category-card" onclick="loadEssayCategory('by_lecture')">
+        <span class="category-icon">📖 </span>
+        <span class="category-name"> اسئلة مقاليه </span>
+        <span class="category-desc">  </span>
+    </div>
+
+    <div class="category-card" onclick="showReviewSummary()" style="border-color:#C62828">
+        <span class="category-icon">🔄</span>
+        <span class="category-name" style="color:#C62828">قائمة المراجعة الخاصة بي</span>
+        <span class="category-desc">الأسئلة التي حددت أنها "محتاج أراجعها" لتعود إليها لاحقاً</span>
+    </div>
+
+    <div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<!-- صفحة اختيار المحاضرة -->
+<div id="lectureSelectPage" class="page">
+    <div class="page-header"><h1>📖 اختر المحاضرة</h1><div class="ornament">✦ ❖ ✦</div></div>
+    <div id="lectureListContainer"></div>
+    <button class="back-btn" onclick="showPage('mainMenuPage')">↩</button>
+    <div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<!-- صفحة الاختبار -->
+<div id="quizPage" class="page">
+    <div class="progress-container" id="progressContainer">
+        <div class="progress-text" id="progressText">0 / 0</div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+        <div class="stats-bar">
+            <div class="stat"><span class="stat-label">✓ الصح</span><span class="stat-value" id="statCorrect">0</span></div>
+            <div class="stat"><span class="stat-label">✗ الخطأ</span><span class="stat-value" id="statWrong">0</span></div>
+        </div>
+    </div>
+    
+    <div class="page-header" style="padding:15px">
+        <h1 id="quizTitle" style="font-size:20px">عنوان القسم</h1>
+    </div>
+
+    <div id="questionsContainer"></div>
+    
+    <button class="back-btn" onclick="goBackFromQuiz()">↩</button>
+    <div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<!-- صفحة ملخص المراجعة -->
+<div id="reviewPage" class="page">
+    <div class="page-header"><h1>🔄 قائمة المراجعة</h1><div class="ornament">✦ ❖ ✦</div></div>
+    <div id="reviewContainer"></div>
+    <button class="back-btn" onclick="showPage('mainMenuPage')">↩</button>
+    <div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<script>
+// ==========================================
+// 📝 قاعدة بيانات الأسئلة الكاملة (100% من الملفات)
+// ==========================================
+const questionData = {
+    all_mcq: [
+        // Part 1: Management of Labour (1-10)
+        {q:"A primigravida arrives at the labour unit with 3 contractions every 10 minutes. Vaginal examination shows cervical dilatation of 5 cm and ruptured membranes. What is the most appropriate decision?",o:["Send her home and ask her to return later","Admit her to the labour unit","Wait 6 hours before admission","Admit her only when dilatation reaches 10 cm"],a:1},
+        {q:"A woman is in the latent phase of the first stage of labor. The nurse is planning her monitoring schedule. How often should her vital signs be checked?",o:["Every 15 minutes","Every 30 minutes","Every hour","Every 4 hours"],a:2},
+        {q:"A woman in the first stage of labor has a cervical dilatation of 3 cm. Which intervention is appropriate at this time?",o:["Transfer her to the delivery room","Apply sterile leggings","Empty the rectum by an enema","Start pushing"],a:2},
+        {q:"A multipara in labor has a cervical dilatation of 7-8 cm and strong contractions. What should the nurse do?",o:["Wait until the head crowns before moving her","Transfer her to the delivery room between contractions with adequate support","Delay transfer until the placenta is delivered","Give her an enema and wait for 10 cm dilatation"],a:1},
+        {q:"A woman is in the active deceleration phase of the first stage of labor. The nurse is assessing uterine contractions, fetal heart rate, and doing a vaginal examination. How frequently should these assessments be done?",o:["Every 15 minutes","Every 30 minutes","Every hour","Every 2 hours"],a:0},
+        {q:"During delivery, the baby's head has just been born and the nurse feels the umbilical cord wrapped around the neck. What is the most appropriate action?",o:["Cut the cord immediately","Pull firmly on the baby's body","Gently slip a finger under the cord and pull it over the head","Wait until the shoulders are delivered"],a:2},
+        {q:"In the delivery room, a nurse receives the infant from the doctor, resuscitates him if needed, records the time of birth and sex, and prepares the identification band. Which role is she performing?",o:["Scrub nurse","Circulating nurse","Anesthetist","Midwife in charge only"],a:1},
+        {q:"In the delivery room, a nurse arranges the instruments on the delivery table, assists in draping the woman, and hands the instruments to the doctor as called for. Which role is she performing?",o:["Circulating nurse","Neonatal nurse","Ward nurse","Scrub nurse"],a:3},
+        {q:"In the third stage of labor, the placenta has not yet been expelled. Which action should the nurse AVOID?",o:["Controlled cord traction","Giving oxytocic drugs as ordered","Vigorous uterine massage","Examining the placenta for completeness"],a:2},
+        {q:"A woman in the fourth stage of labor. Shortly after the delivery of the placenta, which nursing action is appropriate?",o:["Check that the uterus is well contracted","Restrict all fluid","Leave the perineal pad unchanged for 24 hours","Keep her awake to observe her"],a:0},
+        // Part 2: Physiological Changes During Postpartum (11-26)
+        {q:"On postpartum day 7, a mother has a pink-brown vaginal discharge. She is afebrile and has no pain. Which type of lochia is this?",o:["Lochia rubra","Lochia serosa","Lochia alba","Purulent discharge"],a:1},
+        {q:"On postpartum day 10, a mother reports a creamish pale vaginal discharge. Which type of lochia is this?",o:["Lochia rubra","Lochia serosa","Lochia alba","Purulent discharge"],a:2},
+        {q:"A non-breastfeeding mother on postpartum day 3 complains that her breasts are distended, firm, tender and warm. Which measure is appropriate?",o:["Frequent nipple stimulation","A tight bra, ice packs, or mild analgesics","Warm packs and massage before expressing milk","Start frequent breastfeeding"],a:1},
+        {q:"On postpartum day 2, a mother sleeps and eats a lot, depends on others to meet her needs, and talks in detail about her labor and delivery experience. Which phase of Rubin's maternal role is she in?",o:["Letting-go phase","Taking-hold phase","Taking-in phase","Interdependent phase"],a:2},
+        {q:"On postpartum day 5, a mother is eager to organize herself, asks questions, and wants to take charge of her baby's care. What is the best nursing action?",o:["Delay teaching until 6 weeks","Avoid involving her in baby care","Postpone all teaching until discharge day","Provide health education. Because this is the best time for teaching"],a:3},
+        {q:"Eight hours after delivery, a mother has not passed urine and complains of discomfort in the lower abdomen. What should the nurse try first?",o:["Insert a catheter immediately","Provide privacy and a warm bedpan, and perineal care with warm water","Restrict fluids","Apply a cold pack over the abdomen"],a:1},
+        {q:"A multiparous mother on postpartum day 1 complains of spasmodic, colicky lower abdominal pain while breastfeeding. Which nursing management is appropriate?",o:["Refer for surgery","Restrict ambulation","Insert a urinary catheter","Reassurance and simple explanation of the cause"],a:3},
+        {q:"One hour after a vaginal birth, a woman has lost about 600 ml of blood. How is this classified?",o:["Normal blood loss","Primary postpartum hemorrhage","Secondary postpartum hemorrhage","Only anemia"],a:1},
+        {q:"A woman has dark red vaginal bleeding with clots after the placenta has been delivered. Her uterus is soft and boggy. What is the first nursing action?",o:["Start oral iron","Wait and observe for 1 hour","Perform fundal massage","Leave her to rest"],a:2},
+        {q:"A woman is bleeding bright red blood, but her uterus is firm and well contracted. What should the nurse assess for?",o:["Uterine atony","Retained urine only","Subinvolution","Cervical or vaginal lacerations and hematoma"],a:3},
+        {q:"A grand multipara with a twin pregnancy and hydramnios has just given birth. Which complication is she at increased risk for?",o:["Uterine inversion only","Uterine atony","Postpartum blues only","Mastitis"],a:1},
+        {q:"A woman has continuous bleeding with no identifiable source, and blood oozes from her venipuncture sites. What is the priority nursing action?",o:["Assess her coagulation status quickly and continuously","Give her an enema","Encourage her to sleep","Give her a hot drink and observe"],a:0},
+        {q:"A woman with uterine inversion has had her uterus repositioned manually. Which action should the nurse avoid?",o:["Monitoring her vital signs","Observing her response to treatment","Stabilizing her hemodynamic status","Aggressive fundal massage"],a:3},
+        {q:"A woman is being discharged after a postpartum hemorrhage and feels very tired. Which discharge instruction is appropriate?",o:["Resume full activity immediately","Avoid protein foods","Increase dietary iron and protein, and limit physical activity to conserve strength","Stop all iron intake"],a:2},
+        {q:"On postpartum day 4 after a caesarean birth, a woman has a temperature of 38.6°C on two successive days, foul-smelling lochia, and uterine tenderness. Which medical treatment is expected?",o:["Oral vitamin supplements only","Broad-spectrum IV antibiotics, such as clindamycin plus gentamicin","Fluid restriction","No treatment is needed"],a:1},
+        {q:"A woman with postpartum infection is being cared for on the ward. Which nursing action helps promote uterine involution?",o:["Strict bed rest","Restricting all fluids","Encouraging ambulation and breastfeeding, unless contraindicated","Discouraging breastfeeding in all cases"],a:2},
+        // Family Planning (851-930)
+        {q:"A woman using POP must take the pill:",o:["Weekly","At any time daily","At the same time daily","Only during fertile days"],a:2},
+        {q:"Which method is ineffective in obese women?",o:["Implant","Vaginal ring","Copper Intrauterine device","Progestin-only pills"],a:3},
+        {q:"A 28-year-old woman, breastfeeding exclusively and 2 months postpartum, asks for a contraceptive method that will not affect lactation. Which method is most appropriate?",o:["Combined oral contraceptive pills","Progestin-only Pills","Transdermal patch","Vaginal ring"],a:1},
+        {q:"A woman using combined oral contraceptives complains of severe leg pain, swelling, and redness. What should the nurse suspect?",o:["Normal side effect","Breakthrough bleeding","Deep vein thrombosis","Mild estrogen reaction"],a:2},
+        {q:"A woman wants contraception that requires no daily action and is unrelated to intercourse. Best option?",o:["Condom","Diaphragm","Oral pills","Injectable contraceptive"],a:3},
+        {q:"A woman complains of nausea and breast tenderness after starting combined oral contraceptive. These are classified as:",o:["Major side effects","Minor side effects","Contraindications","Complications"],a:1},
+        {q:"A woman with history of breast cancer requests contraception. Which method is contraindicated?",o:["Copper Intrauterine device","Condom","Hormonal pills","Diaphragm"],a:2},
+        {q:"Which warning sign in intrauterine device users indicates possible infection?",o:["Mild back pain","Fever and abnormal discharge","Light spotting","Shortened strings"],a:1},
+        {q:"Which method works mainly by thickening cervical mucus?",o:["A copper Intrauterine device","Progestin-only Pills","Calendar method","Vasectomy"],a:1},
+        {q:"A woman wants emergency contraception after unprotected intercourse 3 days ago. Best option?",o:["Combined pills daily","Copper Intrauterine Device","Vaginal ring","Diaphragm"],a:1},
+        {q:"A woman using basal body temperature method should avoid intercourse until:",o:["Temperature drops","Menstruation starts","Third day after temperature rise","Ovulation day only"],a:2},
+        {q:"A woman complains of skin irritation from contraception. Which method is most likely responsible?",o:["Patch","Intrauterine device","Injectable","Implant"],a:0},
+        {q:"Which method provides contraception for 3-5 years?",o:["Depo-Provera","Norplant","Vaginal ring","Progestin-only pills"],a:1},
+        {q:"Which is an advantage of barrier methods?",o:["Long-term protection","No coital relation","STI protection","Hormonal regulation"],a:2},
+        {q:"A woman wants contraception immediately after abortion with no infection. Best option?",o:["Delay all methods","Immediate Intrauterine device Insertion","Calendar method","Progestin-only pills after 6 weeks"],a:1},
+        {q:"One main advantage of Intrauterine Devices:",o:["Safe during breast-feeding","Needs trained provider","Prevents STDs","Causes hormonal effect"],a:0},
+        {q:"The female sterilization method achieved by surgically cutting and cauterizing the fallopian tubes is:",o:["Tubal bypass","Tubal Ligation","Fallopian cryogenics","Vasectomy"],a:1},
+        {q:"Besides the condom, which is another barrier method of birth control?",o:["Diaphragm","Intrauterine device","Pills","Implant"],a:0},
+        {q:"The only contraceptive that protects against STIs is:",o:["IUD","Oral pills","Condom","Implant"],a:2},
+        {q:"Tubal ligation is considered:",o:["Temporary","Reversible","Permanent","Natural"],a:2},
+        {q:"The main disadvantage of spermicides is:",o:["High cost","Hormonal side effects","Skin irritation","Surgical risk"],a:2},
+        {q:"Vasectomy involves cutting the:",o:["Testicular artery","Epididymis","Vas deferens","Seminal vesicle"],a:2},
+        {q:"Copper IUD is approved for use up to:",o:["3 years","5 years","8 years","10 years"],a:3},
+        {q:"Which method has the highest continuation rate?",o:["Pills","Condoms","Intrauterine device","Spermicides"],a:2},
+        {q:"Progestin implants provide contraception for:",o:["1 year","2 years","3-5 years","10 years"],a:2},
+        {q:"The nurse's primary role in family planning is:",o:["Prescriber","Surgeon","Counsellor and educator","Policy maker"],a:2},
+        {q:"Combined oral contraceptive pills work mainly by:",o:["Preventing ovulation","Thickening cervical mucus","Blocking sperm entry","Increasing uterine tone"],a:0},
+        {q:"The effectiveness of lactational amenorrhea depends on:",o:["Maternal age","Frequency and intensity of breastfeeding","Type of delivery","Infant gender"],a:1},
+        {q:"The fertile period in standard days method is:",o:["Days 1-7","Days 5-10","Days 8-19","Days 20-28"],a:2},
+        {q:"Copper ions in IUD reduce pregnancy by:",o:["Thickening mucus","Suppressing hormones","Reducing sperm motility","Blocking fallopian tubes"],a:2},
+        {q:"Vaginal ring offers contraception by:",o:["Daily hormone intake","Weekly hormone injection","Continuous hormone release","Blocking cervix"],a:2},
+        {q:"Male and female Condom should not be used together because:",o:["Increased pregnancy risk","Hormonal interaction","Friction may cause tearing","Reduce pleasure"],a:2},
+        {q:"A breastfeeding woman with 4 weeks postpartum needs contraception. Best option:",o:["Combined pills","Progestin-only Pills","Vaginal ring","Patch"],a:1},
+        {q:"A woman with severe hypertension should avoid:",o:["Intrauterine device","Condoms","Combined oral pills","Progestin pills"],a:2},
+        {q:"A woman wants long-term reversible contraception. Best method:",o:["Pills","Condom","Copper Intrauterine device","Spermicides"],a:2},
+        {q:"A woman complains of missing Intrauterine device string. First action:",o:["Reassure only","Perform pregnancy test","Remove Intrauterine device","Insert new Intrauterine device"],a:1},
+        {q:"After tubal ligation, pregnancy risk is:",o:["High","Moderate","Low","Zero"],a:2},
+        {q:"Best backup method with spermicides:",o:["Withdrawal","Condom","Intrauterine device","Pills"],a:1},
+        {q:"Vasectomy effectiveness is confirmed by:",o:["Hormonal test","Semen analysis","Ultrasound","Physical exam"],a:1},
+        {q:"After missed combined pills for 2 days, nurse advises:",o:["Stop pack","Continue and use backup","Take placebo","Change method immediately"],a:1},
+        {q:"Which woman is NOT suitable for combined pills?",o:["25-year-old non-smoker","Breastfeeding woman","Woman with regular cycles","Woman with dysmenorrhea"],a:1},
+        {q:"Failure of lactation amenorrhea occurs when:",o:["Night feeds decrease","Mother is young","Baby sleeps well","Breast size is small"],a:0},
+        {q:"Estrogen in pills mainly increases risk of:",o:["Infection","Thrombosis","Pelvic inflammatory disease","Ovulation"],a:1},
+        {q:"A woman with fibroid uterus should avoid:",o:["Pills","Condoms","Intrauterine device","Progestin-only pills"],a:2},
+        {q:"Designing family planning education should respect:",o:["Nurse beliefs","Cultural values","Hospital policy only","Community pressure"],a:1},
+        {q:"The ultimate goal of family planning programs is:",o:["Population control","Reduced fertility","Improved maternal and child health","Economic growth"],a:2},
+        // Obstetrics & Gynecologic Nursing (1-40)
+        {q:"What is the definition of maternal mortality?",o:["Death during labor only","Death of a woman during pregnancy or within 42 days after termination of pregnancy","Death of a newborn within 28 days","Death of a woman within one year after delivery"],a:1},
+        {q:"Maternal mortality ratio is calculated per:",o:["1,000 total births","10,000 pregnancies","100,000 live births","1,000 women of reproductive age"],a:2},
+        {q:"A maternal death resulting from postpartum hemorrhage is classified as:",o:["Indirect obstetric death","Coincidental death","Direct obstetric death","Late maternal death"],a:2},
+        {q:"A pregnant woman dies in a car accident. This death is classified as:",o:["Direct obstetric death","Indirect obstetric death","Coincidental or accidental death","Late maternal death"],a:2},
+        {q:"Death occurring more than 42 days but less than one year after termination of pregnancy is called:",o:["Early maternal death","Direct maternal death","Indirect maternal death","Late maternal death"],a:3},
+        {q:"Which of the following is a component of the bony pelvis?",o:["Sacrum","Femur","Humerus","Scapula"],a:0},
+        {q:"Which of the following are functions of the pelvis?",o:["Supporting the trunk","Protecting pelvic organs","Providing attachment for muscles","All answers are true"],a:3},
+        {q:"The true pelvis is located:",o:["Above the pelvic brim","Below the pelvic brim","Above the abdominal cavity","At the level of the thorax"],a:1},
+        {q:"Which bone forms the posterior wall of the pelvis?",o:["Ilium","Sacrum","Pubis","Ischium"],a:1},
+        {q:"Compared with the male pelvis, the female pelvis is generally:",o:["Narrower and deeper","Smaller and narrower","Broader and shallower","Longer and narrower"],a:2},
+        {q:"Clear, stretchy cervical mucus around day 13 of the menstrual cycle indicates:",o:["Menstruation","Pregnancy","Near ovulation","Menopause"],a:2},
+        {q:"In a regular 28-day menstrual cycle, ovulation usually occurs on:",o:["Day 7","Day 10","Day 14","Day 21"],a:2},
+        {q:"Menstruation occurs due to:",o:["Increased estrogen","Increased progesterone","Increased LH","Decrease in estrogen and progesterone"],a:3},
+        {q:"Which structure is mainly responsible for progesterone secretion after ovulation?",o:["Graafian follicle","Corpus luteum","Pituitary gland","Hypothalamus"],a:1},
+        {q:"Breast tenderness, bloating, and mood changes that disappear with menstruation are symptoms of:",o:["Dysmenorrhea","Menopause","Premenstrual syndrome","Amenorrhea"],a:2},
+        {q:"Which dietary advice is appropriate during menstruation?",o:["Avoid drinking water","Iron-rich foods are important during menstruation","Avoid all fruits and vegetables","Reduce all food intake"],a:1},
+        {q:"Constriction of spiral arteries approximately two days before menstruation occurs in the:",o:["Proliferative phase","Secretory phase","Ischemic phase","Menstrual phase"],a:2},
+        {q:"Ovulation is triggered by:",o:["A decrease in LH","A surge in blood LH level","A decrease in FSH","An increase in prolactin"],a:1},
+        {q:"The vascular sound heard over the uterus during pregnancy that is synchronous with the maternal pulse is:",o:["Fetal heart sound","Uterine souffle","Funic souffle","Placental bruit"],a:1},
+        {q:"Supine hypotensive syndrome during pregnancy is mainly caused by:",o:["Compression of the aorta","Compression of the inferior vena cava","Increased blood glucose","Decreased blood volume"],a:1},
+        {q:"The physiological decrease in maternal blood pressure during the second trimester is mainly due to:",o:["Increased peripheral vascular resistance","Increased blood viscosity","Decreased peripheral vascular resistance","Decreased cardiac output"],a:2},
+        {q:"The increase in cardiac output during pregnancy is mainly caused by:",o:["Decreased stroke volume and heart rate","Decreased blood volume","Increased stroke volume and heart rate","Decreased venous return"],a:2},
+        {q:"The decrease in residual lung volume during pregnancy is mainly due to:",o:["Decreased oxygen consumption","Contraction of the diaphragm","Elevation of the diaphragm","Decreased respiratory rate"],a:2},
+        {q:"Nasal congestion and occasional epistaxis during pregnancy are mainly caused by:",o:["Decreased blood supply to nasal mucosa","Estrogen-induced mucosal hyperemia","Decreased estrogen levels","Reduced blood volume"],a:1},
+        {q:"Why does oxygen consumption increase during pregnancy?",o:["Decreased metabolic activity","Increased basal metabolic rate and fetal demands","Decreased fetal growth","Reduced maternal circulation"],a:1},
+        {q:"The main cause of increased urinary frequency during the 34th week of pregnancy is:",o:["Decreased kidney function","Increased bladder capacity","Fetal head pressing on the bladder","Decreased blood circulation"],a:2},
+        {q:"Why are pregnant women more susceptible to urinary tract infections?",o:["Increased bladder contractions","Increased urine acidity","Urinary stasis due to ureteral dilatation","Decreased progesterone levels"],a:2},
+        {q:"The glomerular filtration rate increases by approximately 50% during pregnancy due to:",o:["Decreased renal blood flow","Increased cardiac output and plasma volume","Decreased blood volume","Increased urinary obstruction"],a:1},
+        {q:"Which urinary finding may be a normal physiological change during pregnancy?",o:["Sugar in the urine in trace amounts","Large amounts of protein in urine","Blood in urine","Ketones in large amounts"],a:0},
+        {q:"Which is NOT considered a normal physiological urinary change during pregnancy?",o:["Increased glomerular filtration rate","Increased frequency of urination","Trace amounts of glucose in urine","Increased protein in urine"],a:3},
+        {q:"Heartburn during pregnancy is mainly caused by:",o:["Increased gastric acid production only","Increased intestinal motility","Relaxation of the cardiac sphincter","Increased stomach contractions"],a:2},
+        {q:"Constipation during pregnancy is mainly caused by:",o:["Increased intestinal motility","Increased secretion of digestive enzymes","Progesterone-induced relaxation of intestinal smooth muscle","Increased gastric emptying"],a:2},
+        {q:"Hemorrhoids during pregnancy are mainly caused by:",o:["Increased arterial blood supply","Constipation with venous congestion from the enlarging uterus","Decreased venous pressure","Increased intestinal absorption"],a:1},
+        {q:"Which gallbladder change occurs during pregnancy?",o:["Increased gallbladder contraction","Hypotonic gallbladder with prolonged emptying time","Increased bile drainage","Decreased risk of gallstone formation"],a:1},
+        {q:"Pregnancy gingivitis is characterized by:",o:["Pale, dry gums","Reduced gum size","Swollen, hyperemic gums that bleed easily","Complete loss of teeth"],a:2},
+        {q:"Which placental hormone causes insulin resistance during pregnancy?",o:["Estrogen","Progesterone","Human placental lactogen (hPL)","Oxytocin"],a:2},
+        {q:"Which of the following is an early objective indication of pregnancy?",o:["Nausea and vomiting","Amenorrhea","Positive pregnancy test","Breast tenderness"],a:2},
+        {q:"Visualization of the gestational sac by ultrasound is considered a:",o:["Presumptive sign","Probable sign","Diagnostic sign","Subjective symptom"],a:2},
+        {q:"Which of the following is a probable sign of pregnancy?",o:["Fetal heart sound","Fetal movement felt by the examiner","Nausea and vomiting","Chadwick's sign"],a:3},
+        {q:"The phenomenon in which the fetus rebounds after being pushed during examination is called:",o:["Hegar's sign","Goodell's sign","Ballottement","Chadwick's sign"],a:2}
+    ],
+    top30_essay: [
+        {q:"What are the contraindications of vaginal examination?", a:["Antepartum hemorrhage","Cord prolapse","Premature rupture of membrane","Obstructed labor","Urinary tract infection","Previous history of abortion"]},
+        {q:"List the components of partogram.", a:["Fetal condition","Progress of labor","Maternal condition"]},
+        {q:"Explain the degrees of moulding of the fetal skull.", a:["Zero: bones separated","+ : bones touching","++ : bones overlapping","+++ : bones severely overlapping"]},
+        {q:"What are the signs of fetal distress?", a:["Bradycardia (<100 bpm)","Tachycardia (>160 bpm)","Meconium stained amniotic fluid","Excessive caput succedaneum"]},
+        {q:"What are the signs of maternal distress?", a:["Flushed face","Increased pulse","Rapid respiration","High temperature","Epigastric pain","Dark vomiting","Headache","Ketone bodies in urine"]},
+        {q:"Describe nursing care during second stage of labor.", a:["Prepare and transfer mother to delivery room","Lithotomy position","Empty bladder","Apply sterile pad","Monitor BP every 15 min","Monitor FHR after each contraction","Observe bleeding & meconium"]},
+        {q:"Describe nursing care during third stage of labor.", a:["Assist placental delivery","Palpate fundus (firm)","Inspect placenta for missing lobes","Examine cord (2 arteries, 1 vein)","Give oxytocin","Repair episiotomy","IV fluids / blood if needed"]},
+        {q:"Describe nursing care during fourth stage of labor.", a:["Monitor vital signs every 15 min","Assess fundus (firm, midline)","Assess lochia","Uterine massage if soft","Observe perineum","Encourage lateral position","Breast & episiotomy care"]},
+        {q:"What are the major causes of primary PPH?", a:["Uterine atony","Lacerations or trauma","Blood coagulation disorders"]},
+        {q:"What are the signs of primary PPH?", a:["Tachycardia","Hypotension","Pallor","Coldness","Restlessness","Thirst","Exhaustion"]},
+        {q:"How do you manage PPH during antenatal period?", a:["Identify risk factors","Routine lab investigations","Iron & folic acid","Health education"]},
+        {q:"How do you manage PPH during labor?", a:["Continuous observation","Avoid misuse of oxytocin","Assess uterine contraction","Avoid bearing down in 1st stage","Empty bladder every 2 hours"]},
+        {q:"How do you manage PPH after postpartum?", a:["Monitor vital signs","Uterine assessment","Uterine massage","Observe lochia"]},
+        {q:"What are the causes of secondary PPH?", a:["Retained placental fragments","Subinvolution of uterus","Cervical carcinoma","Blood disorders"]},
+        {q:"What are the signs of secondary PPH?", a:["Pallor","Tachycardia","Weakness","Subinvolution","Heavy, offensive lochia"]},
+        {q:"Describe nursing care to prevent/manage secondary PPH.", a:["Stay with woman & notify doctor","Two IV lines","Give oxytocin","Uterine massage","Oxygen 6-8 L/min","Monitor vitals every 15 min"]},
+        {q:"What are the predisposing factors of puerperal infection?", a:["Prolonged rupture of membranes","Retained placenta","Postpartum hemorrhage","Anemia","Prolonged labor","Intrauterine manipulation"]},
+        {q:"What are the kinds of postpartal infections?", a:["Endometritis","Pelvic cellulitis","Peritonitis","Salpingitis"]},
+        {q:"Describe nursing care of puerperal infection.", a:["Isolation","Hand washing","Fowler's position","Give medications","Emotional support"]},
+        {q:"List the placental functions.", a:["Respiration","Nutrition","Hormonal","Excretion","Protection"]},
+        {q:"What are the functions of amniotic fluid?", a:["Protect fetus","Allow free movement","Maintain temperature","Nutrition","Fetal excretion","Cervical dilatation","Antiseptic action"]},
+        {q:"What are the presumptive signs of pregnancy?", a:["Amenorrhea","Nausea & vomiting","Fatigue","Breast tenderness","Urinary frequency","Quickening"]},
+        {q:"What are the probable signs of pregnancy?", a:["Hegar's sign","Goodell's sign","Chadwick's sign","Ballottement","Positive pregnancy test"]},
+        {q:"What are the positive signs of pregnancy?", a:["Fetal heart sound","Fetal movement felt by examiner","Ultrasound visualization"]},
+        {q:"What factors affect contraception choice?", a:["Effectiveness","Ease of use","Side effects","Social & economic factors","Husband involvement"]},
+        {q:"What are the side effects of COCs?", a:["Weight gain","Nausea","Headache","Breast pain","Depression","Hypertension"]},
+        {q:"What are the indications of progestin-only pills?", a:["Estrogen contraindication","Age > 35","Heavy smokers","Lactation","Hypertension","Diabetes"]},
+        {q:"What are the warning signs of OCs (ACHES)?", a:["Abdominal pain","Chest pain","Headache","Eye problems","Severe leg pain"]},
+        {q:"What are the types of pelvis?", a:["Gynecoid","Android","Anthropoid","Platypelloid"]},
+        {q:"What are the types of nipples?", a:["Normal","Flat","Inverted","Bifid"]}
+    ],
+    lecture_1: [
+        {q:"Define 'Supine Hypotension Syndrome' and explain its cause.", a:["Definition: It occurs in late pregnancy when the woman lies on her back, causing dizziness, nausea, and diaphoresis.","Cause: The enlarged uterus presses on the inferior vena cava, reducing blood flow back to the heart, which drops cardiac output and blood pressure."]},
+        {q:"Why does 'Physiological Anemia' occur during pregnancy?", a:["It happens because the plasma volume increases by 30-50%, while the RBCs increase by only 25-30%.","This disproportion leads to hemodilution (disproportion of the ratio)."]}
+    ],
+    lecture_2: [
+        {q:"What are the cervical changes during pregnancy?", a:["Chadwick sign: Bluish discoloration of the cervix and vagina.","Goodell's sign: Softening of the cervix and vagina.","Hegar's sign: Softening of the lower uterine segment (isthmus).","Operculum: Formation of a mucus plug to protect the fetus from infection."]},
+        {q:"What changes occur in the breasts during pregnancy?", a:["Increase in size due to glandular hyperplasia and hypertrophy.","Presence of a delicate network of veins.","Development of secondary areole and darkness of nipples.","Production of Colostrum by the 16th week (yellowish, high-protein secretion)."]},
+        {q:"Why do pregnant women often experience Heartburn (Pyrosis)?", a:["Relaxation of the cardiac sphincter due to progesterone.","The enlarged uterus places upward pressure on the stomach."]},
+        {q:"Explain why Constipation and Gallstones are common during pregnancy.", a:["Constipation: Decreased motility in the large intestine due to progesterone.","Gallstones: The gall bladder becomes hypotonic with prolonged emptying time, leading to thicker bile."]},
+        {q:"What are the causes of increased UTI risk in pregnancy?", a:["Dilation of ureters and stasis of urine.","Glucosuria (presence of glucose in urine) which favors bacterial growth.","Congestion of bladder mucosa, making it susceptible to infection."]},
+        {q:"Define 'Lordosis' and its cause.", a:["Definition: A forward pull of the bony pelvis.","Cause: Increased weight of the uterus, which changes the woman's posture and leads to backache."]},
+        {q:"What are the major skin changes during pregnancy?", a:["Linea nigra: Dark line from the umbilicus to the symphysis pubis.","Chloasma gravidarum: Dark pigmentation on the cheeks, nose, and forehead (mask of pregnancy).","Stria gravidarum: Stretch marks on the abdomen, breasts, and thighs."]}
+    ],
+    lecture_3: [
+        {q:"What are the danger signs during labor that require immediate notification of the doctor?", a:["Increased maternal BP (> 140/90 mmHg)","Increased temperature (> 38°C)","Green, cloudy, or foul-smelling amniotic fluid","Prolonged uterine contraction (> 90 sec) or failure of the uterus to relax between contractions","Heavy or bright red vaginal bleeding","No reassuring FHR patterns (Fetal Distress)"]},
+        {q:"What is the immediate care of the newborn?", a:["Drying: Dry the newborn and provide warmth.","Respiration: Place in Trendelenburg position, suction of mouth and nose.","APGAR Score: Assessment at 1 and 5 minutes after delivery.","Care of Umbilical Cord: Ligation by 2 silk ligatures or plastic clamps.","Care of the Eyes: Clean with warm water and use Penicillin/Tetracycline drops.","Identification: ID bands, footprints, and weighing."]},
+        {q:"Describe nursing care during 3rd stage of labor (Placental Stage).", a:["Controlled Cord Traction (CCT): To aid expulsion of the placenta and reduce blood loss.","Fundal Massage: Palpate the fundus to ensure it is firm.","Placental Examination: Inspect for completeness (membranes and cotyledons).","Administer Oxytocic drugs: As ordered to prevent postpartum hemorrhage (PPH).","Repair of Episiotomy: Assist the doctor if needed."]},
+        {q:"What are the components of the Partograph?", a:["Part I: Fetal Condition: Includes Fetal Heart Rate (FHR), membranes/liquor, and moulding of fetal skull bones.","Part II: Progress of Labor: Includes Cervical dilatation, Descent of the fetal head, and Uterine contractions.","Part III: Maternal Condition: Includes Vital signs (BP, Pulse, Temp), drugs/IV fluids, and urine analysis."]},
+        {q:"What are the signs of Fetal Distress?", a:["Tachycardia: FHR > 160 b/min.","Bradycardia: FHR < 120 b/min (or < 100 b/min as per some notes).","Passage of Meconium: Stained amniotic fluid in cephalic presentation.","Excessive formation of caput succedaneum."]},
+        {q:"What are the comfort measures during 1st stage of labor?", a:["Ambulation and Positioning: Encourage upright positions (walking, squatting) to reduce pain and help descent.","Bladder Care: Encourage the woman to void every 2 hours to prevent a full bladder from blocking fetal descent.","Nutrient and Fluid Intake: Offer soft diet (honey, juice) for energy.","Pain Relief: Use non-pharmacological methods (breathing, massage, touch)."]}
+    ],
+    lecture_4: [
+        {q:"What is the definition and causes of Primary PPH?", a:["Definition: Excessive blood loss after delivery sufficient to affect the mother's general condition (tachycardia and/or hypotension).","Major Causes: 1. Uterine atony: Failure of the uterus to contract following delivery. 2. Trauma: Laceration or hematoma. 3. Hemorrhagic blood diseases."]},
+        {q:"What are the risk factors for Uterine Atony?", a:["General: Nervous causes, full bladder or rectum (inhibit contractions), drugs (sedatives), and weakness/chronic disease.","Obstetric: Prolonged delivery and complications like placenta previa or abruptio.","Uterine: Multiple pregnancy, polyhydramnios, macrosomia, and multi-parity."]},
+        {q:"What is the definition and causes of Secondary PPH?", a:["Definition: Vaginal bleeding occurring after the first 24 hours of delivery up to the end of puerperium.","Causes: Retained products of conception (like placental fragments or membranes), Infection (Subinvolution of the uterus), Local lesions (Cervical erosion, carcinoma, or inversion of the uterus)."]},
+        {q:"What is Puerperal Infection and its predisposing factors?", a:["Definition: A term used to describe any infection of the reproductive tract during the first six weeks of postpartum.","Predisposing Factors: 1. Prolonged rupture of uterine membranes. 2. Retained placental fragments. 3. Postpartum hemorrhage (decreases resistance). 4. Pre-existing anemia. 5. Prolonged and difficult labor. 6. Intrauterine manipulations (e.g., manual expulsion of placenta)."]},
+        {q:"What are the means to prevent infection in hospitals?", a:["Restrict personnel with respiratory infections.","Use caps, masks, gowns, and gloves in delivery rooms.","Use sterilized equipment within control dates.","Meticulous hand washing for staff.","Limit unnecessary vaginal exams during labor.","Teach the patient perineal care from front to back."]},
+        {q:"What are the nursing actions for management of PPH?", a:["Stay with the woman and call for help.","Keep woman NPO.","Establish IV access with large-bore needle (may need 2 lines).","Monitor and record intake and output.","Administer Oxytocin as ordered (e.g., 20 units in 1000 ml Normal Saline).","Provide bimanual uterine massage if the fundus is not firm.","Administer Oxygen (8-10 L/min) if needed."]}
+    ],
+    lecture_5: [
+        {q:"What is the mode of action of Oral Contraceptive Pills (OCPs)?", a:["Inhibition of ovulation by suppressing FSH and LH.","Thickening of cervical mucus, making it difficult for sperm to penetrate.","Altering the endometrium, making it unsuitable for implantation."]},
+        {q:"What are the absolute and relative contraindications of OCPs?", a:["Absolute: Thromboembolic disorders, Impaired liver function, Cancer of breast or uterus, Undiagnosed vaginal bleeding, Pregnancy.","Relative: Hypertension, Diabetes, Migraine headaches, Women over 35 who smoke."]},
+        {q:"What are the advantages and complications of IUD?", a:["Advantages: High effectiveness and long-term protection, Low cost and does not require daily memory, Reversible: Fertility returns immediately after removal.","Complications: Bleeding (Increased amount or duration of menstruation), Pain (Pelvic cramps or backache), Infection (Pelvic Inflammatory Disease - PID), Expulsion (The device may fall out), Perforation (Of the uterine wall - rare but serious)."]},
+        {q:"What are the advantages of barrier methods like condoms?", a:["Prevention of STDs (Sexually Transmitted Diseases) including HIV/AIDS.","No hormonal side effects.","Cheap and easily available without a prescription."]},
+        {q:"What are the advantages and disadvantages of injectable contraceptives?", a:["Advantages: Long-acting (one injection every 3 months), Highly effective and private, Can be used during breastfeeding.","Disadvantages: Irregular bleeding or amenorrhea (no period), Delayed return of fertility (takes time to get pregnant after stopping)."]},
+        {q:"What is the important nursing role in family planning?", a:["Counseling: Helping the woman choose the method that suits her health and lifestyle.","Health Education: Teaching how to use the method and what to do if a dose is missed.","Follow-up: Monitoring for any side effects or complications."]}
+    ]
+};
+
+// ==========================================
+// ⚙️ إدارة الحالة (State Management)
+// ==========================================
+let currentCategory = '';
+let currentQuestions = [];
+let score = { correct: 0, wrong: 0 };
+let reviewList = JSON.parse(localStorage.getItem('luminaraReviewList')) || [];
+let isEssayMode = false;
+
+// ==========================================
+// 🎉 تأثيرات الاحتفال (ورد وفراشات 3D)
+// ==========================================
+function createCelebration() {
+    const container = document.getElementById('celebration3d');
+    const items = ['🌹', '🌸', '🌺', '🦋', '✨', '💐', '🌷'];
+    
+    for (let i = 0; i < 25; i++) {
+        const item = document.createElement('div');
+        item.className = 'celeb-item';
+        item.textContent = items[Math.floor(Math.random() * items.length)];
+        
+        const startX = Math.random() * 100;
+        const delay = Math.random() * 0.5;
+        const duration = 3 + Math.random() * 2;
+        
+        item.style.left = startX + '%';
+        item.style.animationDelay = delay + 's';
+        item.style.animationDuration = duration + 's';
+        
+        // اختيار عشوائي بين تأثير الورد والفراشات
+        if (Math.random() > 0.5) {
+            item.style.animation = `bloomUp ${duration}s ease-out ${delay}s forwards`;
+        } else {
+            item.style.animation = `butterflyFloat ${duration}s ease-out ${delay}s forwards`;
+        }
+        
+        container.appendChild(item);
+        
+        // حذف العنصر بعد انتهاء الأنيميشن
+        setTimeout(() => {
+            item.remove();
+        }, (duration + delay) * 1000);
+    }
+}
+
+// ==========================================
+// 🚀 دوال التنقل والتهيئة
+// ==========================================
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+function goBackFromQuiz() {
+    if (currentCategory.startsWith('lecture_')) {
+        showPage('lectureSelectPage');
+    } else {
+        showPage('mainMenuPage');
+    }
+}
+
+function createParticles() {
+    const container = document.getElementById('goldParticles');
+    for(let i=0; i<30; i++) {
+        const p = document.createElement('div');
+        p.className = 'gold-particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 8 + 's';
+        p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        container.appendChild(p);
+    }
+    const starsContainer = document.getElementById('starsBg');
+    if(starsContainer) {
+        for(let i=0; i<50; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(s);
+        }
+    }
+    const raysContainer = document.getElementById('lightRays');
+    if(raysContainer) {
+        for(let i=0; i<8; i++) {
+            const r = document.createElement('div');
+            r.className = 'ray';
+            r.style.transform = `rotate(${i * 45}deg)`;
+            raysContainer.appendChild(r);
+        }
+    }
+}
+createParticles();
+
+// ==========================================
+// 📚 تحميل الأقسام
+// ==========================================
+function loadMCQCategory(catId) {
+    currentCategory = catId;
+    currentQuestions = questionData[catId];
+    score = { correct: 0, wrong: 0 };
+    isEssayMode = false;
+    
+    document.getElementById('progressContainer').style.display = 'block';
+    document.getElementById('quizTitle').innerText = 'بنك أسئلة 2026 الشامل (MCQ)';
+    document.getElementById('progressText').innerText = `0 / ${currentQuestions.length}`;
+    document.getElementById('statCorrect').innerText = '0';
+    document.getElementById('statWrong').innerText = '0';
+    document.getElementById('progressBar').style.width = '0%';
+    
+    showPage('quizPage');
+    renderAllMCQQuestions();
+}
+
+function loadEssayCategory(type) {
+    if (type === 'by_lecture') {
+        showPage('lectureSelectPage');
+        const container = document.getElementById('lectureListContainer');
+        container.innerHTML = '';
+        const lectures = [
+            {id: 'lecture_1', name: 'المحاضرة الأولى: Female reproductive cycle'},
+            {id: 'lecture_2', name: 'المحاضرة الثانية: Physiology changes to pregnancy'},
+            {id: 'lecture_3', name: 'المحاضرة الثالثة: Management of labor'},
+            {id: 'lecture_4', name: 'المحاضرة الرابعة: Postpartum complication'},
+            {id: 'lecture_5', name: 'المحاضرة الخامسة: Family planning'}
+        ];
+        lectures.forEach(lec => {
+            const count = questionData[lec.id] ? questionData[lec.id].length : 0;
+            const card = document.createElement('div');
+            card.className = 'category-card';
+            card.innerHTML = `<span class="category-icon">📖</span><span class="category-name">${lec.name}</span><span class="category-desc">عدد الأسئلة المتاحة: ${count} أسئلة مقالية</span>`;
+            card.onclick = () => startEssayQuiz(lec.id, lec.name);
+            container.appendChild(card);
+        });
+    } else if (type === 'top30') {
+        startEssayQuiz('top30_essay', 'أهم 30 سؤال مقالي');
+    }
+}
+
+function startEssayQuiz(catId, title) {
+    currentCategory = catId;
+    currentQuestions = questionData[catId];
+    isEssayMode = true;
+    
+    document.getElementById('progressContainer').style.display = 'none';
+    document.getElementById('quizTitle').innerText = title;
+    
+    showPage('quizPage');
+    renderAllEssayQuestions();
+}
+
+// ==========================================
+// ✅ منطق أسئلة الاختيار من متعدد (Scrollable)
+// ==========================================
+function renderAllMCQQuestions() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    
+    currentQuestions.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `mcq-card-${index}`;
+        card.innerHTML = `
+            <div style="display:flex;align-items:flex-start">
+                <span class="q-number">${index + 1}</span>
+                <span class="q-text">${q.q}</span>
+            </div>
+            <ul class="options-list">
+                ${q.o.map((opt, i) => `
+                    <li class="option" onclick="checkMCQAnswerScrollable(this, ${i}, ${q.a}, ${index})">${opt}</li>
+                `).join('')}
+            </ul>
+        `;
+        container.appendChild(card);
+    });
+
+    const finishBtn = document.createElement('button');
+    finishBtn.className = 'finish-btn';
+    finishBtn.innerText = '🏆 إنهاء وعرض النتيجة النهائية';
+    finishBtn.onclick = showMCQResults;
+    container.appendChild(finishBtn);
+}
+
+function checkMCQAnswerScrollable(element, selectedIndex, correctIndex, questionIndex) {
+    const card = element.closest('.question-card');
+    if (card.classList.contains('answered')) return;
+    card.classList.add('answered');
+    
+    const options = card.querySelectorAll('.option');
+    options.forEach(opt => opt.classList.add('disabled'));
+    
+    if (selectedIndex === correctIndex) {
+        element.classList.add('correct');
+        score.correct++;
+        // تأثير الاحتفال عند الإجابة الصحيحة
+        createCelebration();
+    } else {
+        element.classList.add('wrong');
+        options[correctIndex].classList.add('correct');
+        score.wrong++;
+        // تأثير الاهتزاز عند الإجابة الخاطئة
+        card.classList.add('shake');
+        setTimeout(() => {
+            card.classList.remove('shake');
+        }, 500);
+    }
+    
+    const totalAnswered = score.correct + score.wrong;
+    const progress = (totalAnswered / currentQuestions.length) * 100;
+    document.getElementById('progressText').innerText = `تم الإجابة على ${totalAnswered} من ${currentQuestions.length}`;
+    document.getElementById('progressBar').style.width = progress + '%';
+    document.getElementById('statCorrect').innerText = score.correct;
+    document.getElementById('statWrong').innerText = score.wrong;
+}
+
+function showMCQResults() {
+    const total = currentQuestions.length;
+    const percent = Math.round((score.correct / total) * 100);
+    const container = document.getElementById('questionsContainer');
+    
+    container.innerHTML = `
+        <div style="text-align:center;padding:40px 20px">
+            <div style="font-size:60px;margin-bottom:20px">🏆</div>
+            <h2 style="color:#722F37;margin-bottom:15px">انتهى الاختبار!</h2>
+            <div style="font-size:48px;font-weight:900;color:#D4AF37;margin-bottom:10px">${percent}%</div>
+            <p style="color:#3a2418;font-size:18px;margin-bottom:30px">الإجابات الصحيحة: ${score.correct} من ${total}</p>
+            <button class="finish-btn" onclick="showPage('mainMenuPage')" style="max-width:300px;margin:0 auto;background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37;border:2px solid #D4AF37">العودة للقائمة الرئيسية</button>
+        </div>
+    `;
+    document.getElementById('progressContainer').style.display = 'none';
+}
+
+// ==========================================
+// 📝 منطق الأسئلة المقالية (Scrollable List)
+// ==========================================
+function renderAllEssayQuestions() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    
+    currentQuestions.forEach((q, index) => {
+        const isReviewed = reviewList.some(item => item.q === q.q);
+        const activeClass = isReviewed ? 'active' : '';
+        
+        const card = document.createElement('div');
+        card.className = 'essay-card';
+        card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+                <span class="q-number">${index + 1}</span>
+            </div>
+            <div class="essay-q-text">${q.q}</div>
+            <textarea class="essay-textarea" placeholder="اكتب إجابتك هنا أولاً بكل نقاطك الأساسية... (لن يتم حفظها، هي لمساعدتك على التذكر فقط)"></textarea>
+            <button class="btn-reveal" onclick="revealEssayAnswer(this)">✨ إظهار الإجابة النموذجية للمقارنة</button>
+            <div class="model-answer-box">
+                <div class="model-answer-title">📌 الإجابة النموذجية (Key Points):</div>
+                <ul class="key-points-list">
+                    ${q.a.map(point => `<li>${point}</li>`).join('')}
+                </ul>
+                <div class="self-assessment-box">
+                    <div class="assessment-title">بعد المقارنة، كيف تقيم إجابتك؟</div>
+                    <div class="assessment-btns">
+                        <button class="assess-btn good ${isReviewed ? '' : 'active'}" onclick="toggleEssayReview(this, '${encodeURIComponent(q.q)}', false)">✅ غطيت أغلب النقاط</button>
+                        <button class="assess-btn review ${isReviewed ? 'active' : ''}" onclick="toggleEssayReview(this, '${encodeURIComponent(q.q)}', true)">🔄 محتاج أراجع هذا السؤال</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+    
+    const finishBtn = document.createElement('button');
+    finishBtn.className = 'finish-btn';
+    finishBtn.innerText = '🏆 إنهاء وعرض ملخص المراجعة';
+    finishBtn.onclick = showReviewSummary;
+    container.appendChild(finishBtn);
+}
+
+function revealEssayAnswer(btn) {
+    const card = btn.closest('.essay-card');
+    const modelBox = card.querySelector('.model-answer-box');
+    const textarea = card.querySelector('.essay-textarea');
+    
+    modelBox.style.display = 'block';
+    textarea.disabled = true;
+    btn.disabled = true;
+    btn.innerText = '✅ تم إظهار الإجابة';
+    setTimeout(() => { modelBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+}
+
+function toggleEssayReview(btn, encodedQ, needsReview) {
+    const q = decodeURIComponent(encodedQ);
+    const card = btn.closest('.essay-card');
+    const buttons = card.querySelectorAll('.assess-btn');
+    
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    if (needsReview) {
+        if (!reviewList.some(item => item.q === q)) {
+            const fullQ = currentQuestions.find(item => item.q === q);
+            if (fullQ) {
+                reviewList.push({ q: fullQ.q, a: fullQ.a, category: currentCategory });
+            }
+        }
+    } else {
+        reviewList = reviewList.filter(item => item.q !== q);
+    }
+    localStorage.setItem('luminaraReviewList', JSON.stringify(reviewList));
+}
+
+// ==========================================
+// 🔄 قائمة المراجعة (Review List)
+// ==========================================
+function showReviewSummary() {
+    showPage('reviewPage');
+    const container = document.getElementById('reviewContainer');
+    
+    if (reviewList.length === 0) {
+        container.innerHTML = `<div class="empty-review"><div style="font-size:50px;margin-bottom:15px">✨</div><p>لا توجد أسئلة في قائمة المراجعة حالياً.<br>أحسنت! استمر في التميز.</p></div>`;
+        return;
+    }
+    
+    container.innerHTML = `
+        <div style="text-align:center;margin-bottom:20px;color:#C62828;font-weight:700">
+            عدد الأسئلة للمراجعة: ${reviewList.length}
+            <button onclick="clearReviewList()" style="display:block;margin:10px auto;background:none;border:1px solid #C62828;color:#C62828;padding:5px 15px;border-radius:15px;cursor:pointer;font-family:'Tajawal'">مسح القائمة بالكامل</button>
+        </div>
+    `;
+    
+    reviewList.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+            <h4>سؤال مراجعة #${index + 1}</h4>
+            <p style="font-weight:700;margin-bottom:10px">${item.q}</p>
+            <ul class="key-points-list" style="margin-top:10px">
+                ${item.a.map(point => `<li>${point}</li>`).join('')}
+            </ul>
+            <button onclick="removeFromReview(${index})" style="margin-top:15px;background:#FFF;border:1px solid #C62828;color:#C62828;padding:8px 20px;border-radius:20px;cursor:pointer;font-family:'Tajawal';font-size:13px">✅ تمت المراجعة (إزالة من القائمة)</button>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function removeFromReview(index) {
+    reviewList.splice(index, 1);
+    localStorage.setItem('luminaraReviewList', JSON.stringify(reviewList));
+    showReviewSummary();
+}
+
+function clearReviewList() {
+    if(confirm('هل أنت متأكد من مسح قائمة المراجعة بالكامل؟')) {
+        reviewList = [];
+        localStorage.setItem('luminaraReviewList', JSON.stringify(reviewList));
+        showReviewSummary();
+    }
+}
+
+window.onload = function() {
+    showPage('welcomePage');
+};
+</script>
+</body>
+</html>
